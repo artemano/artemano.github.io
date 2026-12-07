@@ -65,7 +65,7 @@ Este proyecto es de uso personal para Rafael Ernesto Pino.
 ### 📧 Contacto
 
 - **Email**: repinor@gmail.com
-- **LinkedIn**: [/in/rafapino](https://www.linkedin.com/in/rafapino/)
+- **LinkedIn**: [/in/rafapino-ai-architect](https://www.linkedin.com/in/rafapino-ai-architect/)
 - **GitHub**: [artemano](https://github.com/artemano)
 - **Ubicación**: Bogotá, Colombia
 

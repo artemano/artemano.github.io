@@ -87,7 +87,7 @@ Construir un CV de CTO que comunique claramente:
 	7.	Education & Certifications
 	8.	Languages & Contact
 
-Debes mejorar la redacción en todos los casos. Busca y recorre mi perfil en https://www.linkedin.com/in/rafapino/ y busca las recomendaciones recibidas. Descarta links a github por ahora.
+Debes mejorar la redacción en todos los casos. Busca y recorre mi perfil en https://www.linkedin.com/in/rafapino-ai-architect/ y busca las recomendaciones recibidas. Descarta links a github por ahora.
 ⸻
 
 💻 REQUISITOS TÉCNICOS (HTML)
