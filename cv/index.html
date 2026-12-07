@@ -87,8 +87,6 @@
       box-shadow: 0 1px var(--rule);
     }
     .cv-header.centered .identity h1 { font-size: 51px; }
-    .contacts a { text-align: right; }
-    .cv-header.centered .link-break { display: none; }
     .cv-header.centered .contacts {
       display: flex;
       flex-wrap: wrap;
@@ -657,7 +655,7 @@
     "name": "Rafael Ernesto Pino",
     "phone": "+57 300 215 0908",
     "email": "repinor@gmail.com",
-    "linkedin": "linkedin.com/in/rafapino-ai-architect",
+    "linkedin": "linkedin.com/in/rafapino",
     "location": "Bogotá, Colombia",
     "languages": [
       {
@@ -2014,7 +2012,7 @@
           <span>${escapeHtml(person.location)}</span>
           <a href="tel:${escapeHtml(phone)}">${escapeHtml(person.phone)}</a>
           <a href="mailto:${escapeHtml(person.email)}">${escapeHtml(person.email)}</a>
-          <a href="https://${escapeHtml(person.linkedin)}">${escapeHtml(person.linkedin).replace("/in/", "/in/<br class=\"link-break\">")}</a>
+          <a href="https://${escapeHtml(person.linkedin)}">${escapeHtml(person.linkedin)}</a>
         </div>
       </header>`;
     }
