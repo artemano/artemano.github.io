@@ -2467,8 +2467,12 @@
       languageControl.value = state.language;
       const ats = document.querySelector("#ats-download");
       const atsLang = state.language.toUpperCase();
-      ats.href = `ats/CV-Rafael-Pino-ATS-${atsLang}.pdf`;
-      ats.setAttribute("download", `CV-Rafael-Pino-ATS-${atsLang}.pdf`);
+      const atsVariant = state.variant === "architect"
+        ? { es: "Arquitecto-Empresarial-", en: "Enterprise-Architect-", pt: "Arquiteto-Corporativo-" }[state.language]
+        : "";
+      const atsFile = `CV-Rafael-Pino-ATS-${atsVariant}${atsLang}.pdf`;
+      ats.href = `ats/${atsFile}`;
+      ats.setAttribute("download", atsFile);
       ats.setAttribute("aria-label", { es: "Descargar CV ATS (PDF)", en: "Download ATS CV (PDF)", pt: "Baixar CV ATS (PDF)" }[state.language]);
       cv.innerHTML = pages.join("");
       setPressed(".variant", "variant", state.variant);
