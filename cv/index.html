@@ -2453,13 +2453,15 @@
     }
 
     const variantAliases = {
-      fulltime: "fulltime", cto: "fulltime",
-      consulting: "consulting", consultoria: "consulting", consultor: "consulting",
-      architect: "architect", arquitecto: "architect", "enterprise-architect": "architect",
-      ai: "ai", "vp-ai": "ai", "vp-ia": "ai",
-      advisory: "advisory", asesoria: "advisory"
+      cto: "fulltime", fulltime: "fulltime",
+      con: "consulting", consulting: "consulting", consultoria: "consulting",
+      ae: "architect", architect: "architect", arquitecto: "architect",
+      vp: "ai", ai: "ai", "vp-ai": "ai", "vp-ia": "ai",
+      as: "advisory", advisory: "advisory", asesoria: "advisory"
     };
-    const variantSlugs = { fulltime: "cto", consulting: "consulting", architect: "architect", ai: "vp-ai", advisory: "advisory" };
+    const variantCodes = { fulltime: "CTO", consulting: "CON", architect: "AE", ai: "VP", advisory: "AS" };
+    const languageAliases = { es: "es", en: "en", po: "pt", pt: "pt" };
+    const languageCodes = { es: "ES", en: "EN", pt: "PO" };
     const variantFilenames = { fulltime: "CTO", consulting: "Consulting", architect: "Enterprise-Architect", ai: "VP-Agentic-AI", advisory: "Advisory" };
 
     function renderPages(variant, locale) {
@@ -2561,7 +2563,8 @@
       const params = new URLSearchParams(window.location.search);
       const requested = variantAliases[(params.get("v") || "").toLowerCase()];
       if (requested) state.variant = requested;
-      if (Object.hasOwn(translations, params.get("lang"))) state.language = params.get("lang");
+      const requestedLanguage = languageAliases[(params.get("lang") || "").toLowerCase()];
+      if (requestedLanguage) state.language = requestedLanguage;
     }
 
     function save() {
@@ -2619,8 +2622,8 @@
       languageControl.value = state.language;
       try {
         const url = new URL(window.location.href);
-        url.searchParams.set("v", variantSlugs[state.variant]);
-        url.searchParams.set("lang", state.language);
+        url.searchParams.set("v", variantCodes[state.variant]);
+        url.searchParams.set("lang", languageCodes[state.language]);
         if (url.href !== window.location.href) history.replaceState(null, "", url);
       } catch (error) {}
       const ats = document.querySelector("#ats-download");
