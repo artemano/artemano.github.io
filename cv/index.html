@@ -2452,6 +2452,14 @@
       }), 2, "track-grid");
     }
 
+    const variantAliases = {
+      fulltime: "fulltime", cto: "fulltime",
+      consulting: "consulting", consultoria: "consulting", consultor: "consulting",
+      architect: "architect", arquitecto: "architect", "enterprise-architect": "architect",
+      ai: "ai", "vp-ai": "ai", "vp-ia": "ai",
+      advisory: "advisory", asesoria: "advisory"
+    };
+    const variantSlugs = { fulltime: "cto", consulting: "consulting", architect: "architect", ai: "vp-ai", advisory: "advisory" };
     const variantFilenames = { fulltime: "CTO", consulting: "Consulting", architect: "Enterprise-Architect", ai: "VP-Agentic-AI", advisory: "Advisory" };
 
     function renderPages(variant, locale) {
@@ -2551,7 +2559,8 @@
     }
     {
       const params = new URLSearchParams(window.location.search);
-      if (Object.hasOwn(variantFilenames, params.get("v"))) state.variant = params.get("v");
+      const requested = variantAliases[(params.get("v") || "").toLowerCase()];
+      if (requested) state.variant = requested;
       if (Object.hasOwn(translations, params.get("lang"))) state.language = params.get("lang");
     }
 
@@ -2608,6 +2617,12 @@
       const pages = renderPages(state.variant, locale);
       cv.lang = locale.lang;
       languageControl.value = state.language;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("v", variantSlugs[state.variant]);
+        url.searchParams.set("lang", state.language);
+        if (url.href !== window.location.href) history.replaceState(null, "", url);
+      } catch (error) {}
       const ats = document.querySelector("#ats-download");
       const atsLang = state.language.toUpperCase();
       const atsVariant = ({
